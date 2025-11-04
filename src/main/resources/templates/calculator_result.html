@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Результат — Калькулятор</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background: #fff; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial; }
+        .result-wrap { margin-top:40px; }
+        .big { font-size:2.2rem; font-weight:700; }
+    </style>
+</head>
+<body>
+<div class="container result-wrap">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm text-center">
+                <div class="card-body">
+                    <h4 class="mb-3">Результат вычисления</h4>
+
+                    <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+                    <div th:if="${result}">
+                        <p class="text-muted mb-1">Операция</p>
+                        <div class="mb-2" th:text="${operation}">1 + 1</div>
+
+                        <p class="text-muted mb-1">Результат</p>
+                        <div class="big text-primary" th:text="${result}">2</div>
+                    </div>
+
+                    <div class="mt-4 d-flex justify-content-center gap-2">
+                        <a class="btn btn-outline-secondary" th:href="@{/calculator}">Ещё</a>
+                        <a class="btn btn-primary" th:href="@{/}">На главную</a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Конвертер валют</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background: #f6fbf9; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial; }
+        .card { margin-top:40px; border-radius:10px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-7">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h3 class="mb-3">Конвертер валют</h3>
+
+                    <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+                    <form th:action="@{/converter}" method="post" class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label">С</label>
+                            <select class="form-select" name="from" required>
+                                <option th:each="c : ${currencies}" th:value="${c}" th:text="${c}">CUR</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label">В</label>
+                            <select class="form-select" name="to" required>
+                                <option th:each="c : ${currencies}" th:value="${c}" th:text="${c}">CUR</option>
+                            </select>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label">Сумма</label>
+                            <input class="form-control" name="amount" type="text" placeholder="Например: 100" required />
+                        </div>
+
+                        <div class="col-12 text-end">
+                            <a class="btn btn-link" th:href="@{/}">Отмена</a>
+                            <button type="submit" class="btn btn-primary">Конвертировать</button>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

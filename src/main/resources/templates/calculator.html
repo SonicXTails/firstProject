@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>Калькулятор</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background:#f8fafc; font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial; }
+        .card { margin-top:40px; border-radius:12px; }
+        .small-muted { font-size:0.9rem; color:#6c757d; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h3 class="card-title mb-3">Калькулятор</h3>
+
+                    <form th:action="@{/calculator}" method="post" class="row g-3">
+                        <div class="col-6">
+                            <label class="form-label">Число A</label>
+                            <input class="form-control" name="a" type="text" placeholder="Например: 12.5" required />
+                        </div>
+                        <div class="col-6">
+                            <label class="form-label">Число B</label>
+                            <input class="form-control" name="b" type="text" placeholder="Например: 3" required />
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label">Операция</label>
+                            <select class="form-select" name="op">
+                                <option value="add">Сложение</option>
+                                <option value="sub">Вычитание</option>
+                                <option value="mul">Умножение</option>
+                                <option value="div">Деление</option>
+                            </select>
+                            <div class="small-muted mt-1">Результат будет показан на отдельной странице.</div>
+                        </div>
+
+                        <div class="col-12 d-flex justify-content-between align-items-center mt-2">
+                            <a class="btn btn-link" th:href="@{/}">← Назад</a>
+                            <button type="submit" class="btn btn-primary">Вычислить</button>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
